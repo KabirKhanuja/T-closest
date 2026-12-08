@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import styles from "./Benchmarks.module.css";
 import { formatInt, formatMs, formatPercent, formatThousands, formatTimes } from "./format";
@@ -46,6 +46,23 @@ function speedPhrase(row: PairsRow): string {
 function msTick(ms: number): string {
   return Number(ms.toPrecision(3)).toLocaleString("en-US");
 }
+
+/** Bytes in plain units: 512 bytes, 64 KB, 1.2 MB. */
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${Math.round(bytes)} bytes`;
+  if (bytes < 1024 * 1024) return `${formatInt(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** Large counts in words: 60 thousand, 128 million, 1.2 billion. */
+function formatCount(value: number): string {
+  if (value >= 1e9) return `${(value / 1e9).toFixed(1)} billion`;
+  if (value >= 1e6) return `${formatInt(value / 1e6)} million`;
+  if (value >= 1e4) return `${formatInt(value / 1e3)} thousand`;
+  return formatInt(value);
+}
+
+const noSubscription = () => () => {};
 
 function share(row: PairsRow): number {
   return row.dcDistances / row.bruteDistances;
@@ -241,6 +258,9 @@ export default function Benchmarks() {
         ? ` With ${last.K} features it looked at ${formatInt(last.meanVisited)}, which is ${formatPercent(last.meanVisited / last.n)} of them.`
         : "");
   }
+
+  // Processor cores this device reports. Zero on the server and in browsers that hide it.
+  const cores = useSyncExternalStore(noSubscription, () => navigator.hardwareConcurrency || 0, () => 0);
 
   const biggest = sizes.length > 0 ? sizes[sizes.length - 1] : null;
   const fewest = dimensions.length > 0 ? dimensions[0] : null;
@@ -510,6 +530,90 @@ export default function Benchmarks() {
             </div>
             </details>
           </div>
+        </div>
+      </section>
+
+      {/* ---------- D: how much compute it takes ---------- */}
+      <section className={styles.compute}>
+        <div className="wrap">
+          <div className={styles.computeHead}>
+            <h2>How much compute it takes</h2>
+            <p>
+              {biggest
+                ? `The cost of the biggest race above: the ${ran.T === 1 ? "closest pair" : `${ran.T} closest pairs`} among ${formatInt(biggest.n)} points with ${ran.K} coordinates each. Both methods ran on one processor core${cores > 0 ? ` of the ${cores} this device reports` : ""}, with no graphics card and no server.`
+                : "The cost of the biggest race will appear here when it finishes."}
+            </p>
+          </div>
+
+          <div className="table-scroll">
+            <table className={`data ${styles.computeTable}`}>
+              <thead>
+                <tr>
+                  <th scope="col">What it costs</th>
+                  <th scope="col">Checking every pair</th>
+                  <th scope="col">Divide and conquer</th>
+                </tr>
+              </thead>
+              <tbody>
+                {!biggest && (
+                  <tr>
+                    <td colSpan={3} className={styles.waiting}>Measuring.</td>
+                  </tr>
+                )}
+                {biggest && (
+                  <>
+                    <tr>
+                      <th scope="row">
+                        Processor time
+                        <small>measured, on one core</small>
+                      </th>
+                      <td>{formatMs(biggest.bruteMs)} ms</td>
+                      <td>{formatMs(biggest.dcMs)} ms</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Distances worked out
+                        <small>counted exactly</small>
+                      </th>
+                      <td>{formatInt(biggest.bruteDistances)}</td>
+                      <td>{formatInt(biggest.dcDistances)}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Arithmetic steps
+                        <small>each distance is {biggest.K} subtractions, {biggest.K} multiplications and {biggest.K} additions</small>
+                      </th>
+                      <td>{formatCount(biggest.bruteDistances * biggest.K * 3)}</td>
+                      <td>{formatCount(biggest.dcDistances * biggest.K * 3)}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Memory for the points
+                        <small>{formatInt(biggest.n)} points × {biggest.K} numbers × 8 bytes</small>
+                      </th>
+                      <td>{formatBytes(biggest.n * biggest.K * 8)}</td>
+                      <td>{formatBytes(biggest.n * biggest.K * 8)}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Extra working memory
+                        <small>estimated from the data structures: the heap of {ran.T}, plus a sorted index for divide and conquer</small>
+                      </th>
+                      <td>{formatBytes(ran.T * 24)}</td>
+                      <td>{formatBytes(ran.T * 24 + biggest.n * 4)}</td>
+                    </tr>
+                  </>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <p className={styles.computeNote}>
+            {biggest &&
+              `Divide and conquer spends about ${formatBytes(biggest.n * 4)} more memory and skips ${(Math.floor((1 - biggest.dcDistances / biggest.bruteDistances) * 10000) / 100).toFixed(2)}% of the arithmetic. `}
+            {status.phase === "done" &&
+              `Everything on this page, all ${comparisons} races and ${formatInt(treeQueries)} tree searches, took ${(status.totalMs / 1000).toFixed(1)} seconds of processor time in total.`}
+          </p>
         </div>
       </section>
     </>
