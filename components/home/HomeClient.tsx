@@ -241,6 +241,13 @@ export default function HomeClient() {
 
           {mode === "describe" && (
             <div className={styles.sliders}>
+              <div className={styles.sliderPresets}>
+                <span>Set all nine at once</span>
+                <button type="button" className="btn btn-quiet" onClick={() => setVector(FEATURES.map(() => 0))}>All low</button>
+                <button type="button" className="btn btn-quiet" onClick={() => setVector(FEATURES.map(() => 0.5))}>All middle</button>
+                <button type="button" className="btn btn-quiet" onClick={() => setVector(FEATURES.map(() => 1))}>All high</button>
+                <button type="button" className="btn btn-quiet" onClick={() => setVector(START_VECTOR)}>Reset</button>
+              </div>
               {FEATURES.map((f, k) => (
                 <label key={f.key} className={styles.slider}>
                   <span className={styles.sliderName}>

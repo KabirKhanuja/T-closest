@@ -51,6 +51,9 @@
 .empty { color: var(--muted); padding: 24px 0; }
 
 .sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+.sliderPresets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sliderPresets span { font-size: 13px; color: var(--muted); margin-right: 8px; }
+.sliderPresets button { font-size: 14px; padding: 8px 14px; }
 .slider { display: grid; gap: 6px; font-size: 14px; }
 .slider input { width: 100%; accent-color: var(--ink); margin: 0; }
 .sliderName { display: flex; justify-content: space-between; font-weight: 600; }
