@@ -1,0 +1,79 @@
+/* Opening */
+.intro { padding: 88px 0 72px; }
+.introGrid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: start; }
+.heading { font-size: clamp(44px, 6.4vw, 76px); }
+.introSide { display: grid; gap: 30px; min-width: 0; padding-top: 10px; }
+.lede { font-size: 19px; line-height: 1.45; max-width: 34em; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 28px; }
+.control { min-width: 0; }
+.control :global(.field-label) { margin-bottom: 6px; }
+.run { min-width: 116px; padding-top: 12px; padding-bottom: 12px; }
+
+.status { display: grid; gap: 8px; font-size: 14px; color: var(--muted); min-height: 76px; align-content: start; }
+.progress { height: 2px; background: var(--hair); margin-bottom: 6px; }
+.progress i { display: block; height: 100%; background: var(--ink); transition: width 0.25s ease-out; }
+.good { color: var(--good); }
+.bad { color: var(--warn); }
+
+/* The short version */
+.short { border-top: 1px solid var(--line); padding: 72px 0 80px; }
+.shortGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: start; }
+.shortHeadline { font-family: var(--display); font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.022em; font-weight: 600; text-wrap: balance; }
+.shortHeadline em { font-style: normal; color: var(--link); }
+.shortList { margin: 0; border-top: 1px solid var(--ink); }
+.shortList > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+.shortList dt { font-size: 14px; font-weight: 600; padding-top: 2px; }
+.shortList dd { margin: 0; font-size: 17px; }
+
+/* Exact numbers, opened on request */
+.exact { margin-top: 44px; }
+.exactTight { margin-top: 0; }
+.exact summary { cursor: pointer; font-size: 15px; color: var(--link); width: fit-content; padding: 4px 0; }
+.exact summary:hover { text-decoration: underline; }
+.exact[open] summary { margin-bottom: 14px; }
+
+/* Shared by all sections */
+.figure { margin: 0; min-width: 0; }
+.figure figcaption { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.takeaway { font-size: 17px; line-height: 1.45; font-weight: 500; }
+.tableBlock { margin-top: 48px; }
+.waiting { text-align: left !important; font-family: var(--font) !important; color: var(--muted); }
+
+/* A: chart on the left, words on the right */
+.sizes { padding: 24px 0 104px; border-top: 1px solid var(--line); padding-top: 72px; }
+.sizesGrid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.sizesText { display: grid; gap: 18px; }
+.setup { color: var(--muted); }
+.scale { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+/* B: full width band, two charts */
+.dimensions { --chart-bg: var(--wash); background: var(--wash); padding: 96px 0 104px; }
+.dimensionsHead { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+.dimensionsHead > div { display: grid; gap: 16px; }
+.dimensionsHead p:first-child { color: var(--muted); }
+.scaleRow { display: flex; justify-content: flex-end; margin: 40px 0 8px; }
+.pairOfCharts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.dimensions :global(table.data td) { border-bottom-color: var(--line); }
+
+/* C: words on the left, chart and its table on the right */
+.tree { padding: 104px 0; }
+.treeGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 72px; align-items: start; }
+.treeText { display: grid; gap: 18px; min-width: 0; position: sticky; top: calc(var(--nav-h) + 32px); }
+.treeText > p:first-of-type { color: var(--muted); }
+.treeData { display: grid; gap: 36px; min-width: 0; padding-top: 8px; }
+
+@media (max-width: 900px) {
+  .intro { padding: 56px 0 48px; }
+  .introGrid, .sizesGrid, .dimensionsHead, .pairOfCharts, .treeGrid, .shortGrid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .short { padding: 48px 0 56px; }
+  .shortList > div { grid-template-columns: 1fr; gap: 4px; }
+  .introSide { padding-top: 0; }
+  .sizes { padding: 48px 0 72px; }
+  .dimensions { padding: 64px 0 72px; }
+  .tree { padding: 72px 0; }
+  .scaleRow { justify-content: flex-start; margin-top: 28px; }
+  .sizesText { order: -1; }
+  .treeData { padding-top: 0; }
+  .treeText { position: static; }
+}

@@ -1,0 +1,26 @@
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  height: var(--nav-h);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.row { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.links { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.links::-webkit-scrollbar { display: none; }
+.link { font-size: 13px; color: var(--ink); opacity: 0.72; white-space: nowrap; padding: 6px 0; }
+.link:hover { opacity: 1; text-decoration: none; }
+.link[aria-current="page"] { opacity: 1; font-weight: 600; }
+
+@media (max-width: 520px) {
+  .links { gap: 18px; }
+}
+
+/* Phones: the four links need the full width, and "Find songs" already leads home. */
+@media (max-width: 460px) {
+  .brand { display: none; }
+  .links { flex: 1; justify-content: space-between; gap: 12px; }
+}

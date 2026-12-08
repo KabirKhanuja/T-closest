@@ -1,0 +1,10 @@
+.holder { width: 100%; min-width: 0; }
+.svg { display: block; overflow: visible; }
+
+.grid { stroke: var(--hair); stroke-width: 1; shape-rendering: crispEdges; }
+.axis { stroke: var(--ink); stroke-width: 1; shape-rendering: crispEdges; }
+
+.tick { font-family: var(--mono); font-size: 11.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.title { font-family: var(--font); font-size: 12px; fill: var(--muted); }
+.label { font-family: var(--font); font-size: 12.5px; font-weight: 600; paint-order: stroke; stroke: var(--chart-bg, var(--paper)); stroke-width: 4px; stroke-linejoin: round; }
+.empty { font-family: var(--font); font-size: 14px; fill: var(--muted); }

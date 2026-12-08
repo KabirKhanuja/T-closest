@@ -1,0 +1,202 @@
+/* ---------- page intro ---------- */
+.intro { padding: 72px 0 64px; }
+.introGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; }
+.introTitle { font-size: clamp(44px, 6.4vw, 76px); }
+.introText > p { font-size: 20px; line-height: 1.45; max-width: 30em; }
+.contents { list-style: none; margin-top: 28px; border-top: 1px solid var(--ink); counter-reset: part; }
+.contents li {
+  counter-increment: part;
+  display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: baseline;
+  padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 15px;
+}
+.contents li::before { content: counter(part); font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.contents a { color: var(--ink); }
+.contents span { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+/* ---------- generic sections ---------- */
+.section { padding: 112px 0; }
+.sectionWash { padding: 112px 0; background: var(--wash); }
+.sectionRule { padding: 112px 0; border-top: 1px solid var(--line); }
+.sectionHead { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-bottom: 56px; }
+.sectionHead p { color: var(--muted); max-width: 32em; }
+.sectionHead p + p { margin-top: 14px; }
+
+/* ---------- 1. board ---------- */
+.boardSection { background: var(--board-deep); color: var(--chalk); padding: 88px 0 72px; }
+.boardHead { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 44px; }
+.boardHead p { color: var(--chalk-dim); }
+
+.boardLayout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 36px; align-items: stretch; }
+.boardFrame { background: var(--board); border: 1px solid var(--chalk-line); border-radius: var(--radius); overflow: hidden; }
+.boardCanvas { width: 100%; aspect-ratio: 16 / 10; cursor: crosshair; touch-action: manipulation; }
+
+.boardSide { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.stepCount { font-family: var(--mono); font-size: 12px; color: var(--chalk-dim); font-variant-numeric: tabular-nums; }
+.stepText { font-size: 18px; line-height: 1.4; min-height: 7.2em; }
+
+.tally { margin: 0; border-top: 1px solid var(--chalk-line); }
+.tally div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(243, 240, 230, 0.12); }
+.tally dt { font-size: 13px; color: var(--chalk-dim); }
+.tally dd { margin: 0; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.recurrence { margin-top: auto; color: var(--chalk-yellow); font-family: var(--mono); font-size: 14px; display: grid; gap: 4px; }
+
+.boardControls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.playButton { min-width: 82px; }
+.scrub { flex: 1 1 180px; display: flex; min-width: 0; }
+.scrub input { width: 100%; accent-color: var(--chalk-yellow); }
+.chalkField { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.chalkField span { color: var(--chalk-dim); }
+.chalkField select {
+  font-size: 14px; padding: 9px 10px; border-radius: var(--radius);
+  border: 1px solid rgba(243, 240, 230, 0.32); background: transparent; color: var(--chalk);
+}
+.chalkField option { color: var(--ink); background: var(--paper); }
+.boardHint { margin-top: 14px; font-size: 13px; color: var(--chalk-dim); }
+.boardSection :focus-visible { outline-color: var(--chalk-yellow); }
+
+/* ---------- 2. strip proof ---------- */
+.proofLayout { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 80px; align-items: center; }
+.proofSvg { width: 100%; height: auto; display: block; overflow: visible; }
+.proofPoint { cursor: pointer; }
+.proofPoint:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.proofMark line { stroke: var(--muted); stroke-width: 1; }
+.proofMark text { font-family: var(--mono); font-size: 13px; fill: var(--muted); }
+.proofText { max-width: 34em; }
+.proofCount { display: flex; align-items: baseline; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
+.proofCount > span:first-child { font-family: var(--display); font-size: 72px; font-weight: 700; line-height: 0.9; letter-spacing: -0.03em; min-width: 0.7em; }
+.proofCount > span:last-child { color: var(--muted); font-size: 15px; }
+.proofSteps { list-style: none; counter-reset: step; margin-bottom: 20px; }
+.proofSteps li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.proofSteps li::before { content: counter(step); font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
+.proofNav { display: flex; gap: 10px; margin-top: 24px; }
+
+/* ---------- 3. dimensions ---------- */
+.dimGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
+.dimText h2 { margin-bottom: 28px; }
+.dimText p { max-width: 30em; }
+.dimText p + p { margin-top: 14px; }
+
+.slabFigure { margin: 0; min-width: 0; }
+.slabCanvas { width: 100%; aspect-ratio: 5 / 4; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); cursor: grab; touch-action: pan-y; }
+.slabCanvas:active { cursor: grabbing; }
+.slabCaption { margin-top: 16px; font-size: 15px; }
+.slabControls { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
+.slabControls input { width: 100%; accent-color: var(--ink); }
+
+.dimLower { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; margin-top: 88px; align-items: start; }
+.formula { font-family: var(--mono); font-size: 16px; border-left: 2px solid var(--link); padding: 4px 0 4px 22px; display: grid; gap: 8px; }
+.formulaNote { font-family: var(--font); font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 26em; }
+.code { margin: 0; border-top: 1px solid var(--ink); }
+.code div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.code dt { font-family: var(--mono); font-size: 14px; padding-top: 2px; }
+.code dd { margin: 0; font-size: 15px; }
+
+.honest { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 72px; font-size: 15px; color: var(--muted); }
+.honest strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- 4. heap ---------- */
+.heapLab { display: grid; grid-template-columns: 300px minmax(0, 1fr) 280px; gap: 48px; align-items: start; border-top: 1px solid var(--ink); padding-top: 32px; }
+.heapControls { display: grid; gap: 26px; }
+.heapSeg { display: grid; width: 100%; }
+.heapSeg button { padding: 8px 0; font-family: var(--mono); }
+.heapButtons { display: grid; gap: 10px; justify-items: stretch; }
+.heapForm { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.heapInput { min-width: 0; font-family: var(--mono); font-size: 15px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.heapBound { display: grid; gap: 4px; font-size: 14px; }
+.heapBound strong { color: var(--orange); font-family: var(--display); font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+
+.heapView { min-width: 0; }
+.heapSvg { width: 100%; height: auto; display: block; max-width: 520px; margin: 0 auto; }
+.heapNodeText { font-family: var(--mono); font-size: 14px; }
+.heapNote { font-family: var(--font); font-size: 13px; fill: var(--muted); }
+.heapArrayWrap { margin-top: 28px; }
+.heapArray { list-style: none; display: flex; }
+.heapArray li {
+  flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 4px;
+  border: 1px solid var(--ink); border-left-width: 0; padding: 10px 2px 6px;
+  font-family: var(--mono); font-size: 13px;
+}
+.heapArray li:first-child { border-left-width: 1px; }
+.heapArray li span { min-height: 1.3em; }
+.heapArray small { font-size: 11px; color: var(--muted); }
+.heapCell { background: var(--paper); }
+.heapCellRoot { background: var(--orange); color: var(--paper); }
+.heapCellRoot small { color: rgba(255, 255, 255, 0.8); }
+.heapCellEmpty { background: var(--wash); }
+
+.heapLog ol { list-style: none; }
+.heapLog li { padding: 10px 0 10px 14px; border-bottom: 1px solid var(--hair); font-size: 14px; border-left: 2px solid transparent; }
+.heapLog li:first-child { font-weight: 600; }
+.logKept { border-left-color: var(--good) !important; }
+.logRejected { border-left-color: var(--orange) !important; color: var(--muted); }
+.afterNote { margin-top: 40px; font-size: 15px; color: var(--muted); }
+
+/* ---------- 5. k-d tree ---------- */
+.kdHead { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; margin-bottom: 64px; align-items: start; }
+.kdIntro > p { max-width: 36em; }
+.kdSteps { list-style: none; margin-top: 24px; border-top: 1px solid var(--ink); }
+.kdSteps li { padding: 14px 0; border-bottom: 1px solid var(--hair); font-size: 15px; max-width: 44em; }
+.kdSteps strong { font-weight: 600; }
+
+.kdLayout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.kdCanvas { width: 100%; aspect-ratio: 1 / 1; cursor: crosshair; touch-action: manipulation; }
+.kdLegend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: 13px; color: var(--muted); padding: 0 14px; }
+.kdLegend li { display: inline-flex; align-items: center; gap: 7px; }
+.kdLegend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.keyQuery { font-family: var(--mono); font-size: 17px; line-height: 10px; color: var(--ink); font-weight: 700; }
+.keyNearest { background: var(--link); }
+.keyVisited { background: var(--orange); width: 8px !important; height: 8px !important; }
+.keyUnvisited { background: var(--paper); border: 1px solid var(--faint); width: 8px !important; height: 8px !important; }
+.keySkipped { background: #ededf0; border-radius: 0 !important; width: 14px !important; }
+
+.kdSide { display: grid; gap: 32px; padding-top: 14px; }
+.kdCount { display: grid; gap: 6px; padding-bottom: 24px; border-bottom: 1px solid var(--ink); }
+.kdCount strong { font-family: var(--display); font-size: 88px; font-weight: 700; line-height: 0.9; letter-spacing: -0.035em; }
+.kdCount span { color: var(--muted); font-size: 15px; }
+.kdControls { display: grid; gap: 22px; justify-items: start; }
+.kdButtons { display: flex; flex-wrap: wrap; gap: 10px; }
+.kdSide > p { font-size: 15px; max-width: 30em; }
+
+/* ---------- 6. limits ---------- */
+.limits { padding: 96px 0 120px; border-top: 1px solid var(--line); }
+.limitsGrid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+.limitsGrid p { max-width: 36em; }
+.limitsGrid p + p { margin-top: 14px; }
+
+/* ---------- narrower screens ---------- */
+@media (max-width: 1040px) {
+  .heapLab { grid-template-columns: 280px minmax(0, 1fr); }
+  .heapLog { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .intro { padding: 56px 0 48px; }
+  .section, .sectionWash, .sectionRule { padding: 72px 0; }
+  .boardSection { padding: 64px 0 56px; }
+  .introGrid, .sectionHead, .boardHead, .dimGrid, .dimLower, .honest, .kdHead, .kdLayout, .limitsGrid { grid-template-columns: 1fr; gap: 32px; }
+  .boardLayout { grid-template-columns: 1fr; gap: 24px; }
+  .stepText { min-height: 4.4em; }
+  .recurrence { margin-top: 0; }
+  .proofLayout { grid-template-columns: 1fr; gap: 40px; }
+  .proofSvg { max-width: 280px; margin: 0 auto; }
+  .dimLower { margin-top: 56px; }
+  .heapLab { grid-template-columns: 1fr; gap: 36px; }
+  .limits { padding: 72px 0 88px; }
+  .sectionHead { margin-bottom: 40px; }
+  .kdHead { margin-bottom: 40px; }
+}
+
+@media (max-width: 520px) {
+  .boardCanvas { aspect-ratio: 4 / 3; }
+  .code div { grid-template-columns: 1fr; gap: 4px; }
+  .slabControls { grid-template-columns: 1fr; gap: 16px; }
+  .contents li { grid-template-columns: 22px 1fr; }
+  .contents span { grid-column: 2; }
+  .proofCount > span:first-child { font-size: 56px; }
+  .kdCount strong { font-size: 64px; }
+}
+
+/* Colour for the contents list: what was taught, what we added. */
+.tagClass { color: var(--good) !important; }
+.tagOurs { color: var(--orange) !important; }

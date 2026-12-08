@@ -1,0 +1,19 @@
+.analysis { padding: 96px 0 112px; border-top: 1px solid var(--line); }
+
+.tableWrap { margin-top: 40px; }
+.table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
+.table thead th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 10px 20px 10px 0; border-bottom: 1px solid var(--ink); }
+.table td, .table tbody th { text-align: left; vertical-align: top; padding: 16px 20px 16px 0; border-bottom: 1px solid var(--hair); line-height: 1.45; }
+.table tbody th { font-weight: 600; width: 24%; }
+.table td:last-child, .table thead th:last-child { padding-right: 0; white-space: nowrap; }
+
+.notes { display: grid; grid-template-columns: 1.45fr 1fr; gap: 72px; margin-top: 72px; }
+.notes h3 { margin-bottom: 16px; }
+.limits { max-width: 38em; }
+.limits p + p { margin-top: 14px; }
+.sources { list-style: none; display: grid; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .analysis { padding: 64px 0 80px; }
+  .notes { grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: 48px; }
+}

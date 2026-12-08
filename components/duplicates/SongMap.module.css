@@ -1,0 +1,39 @@
+.grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; align-items: start; }
+
+.side { display: grid; gap: 22px; }
+.side h2 { font-size: clamp(28px, 3.4vw, 38px); }
+.text { color: var(--muted); }
+.selects { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.select { width: 100%; }
+.note { font-size: 15px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+.frame { position: relative; width: 100%; min-height: 300px; touch-action: pan-y; }
+.canvas { cursor: crosshair; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: var(--muted); pointer-events: none; }
+
+.tip {
+  position: absolute; z-index: 2; pointer-events: none;
+  transform: translate(12px, -50%);
+  max-width: min(260px, 70vw);
+  display: grid; gap: 1px;
+  padding: 8px 10px;
+  background: var(--ink); color: var(--paper);
+  border-radius: 4px;
+  font-size: 13px; line-height: 1.3;
+}
+.tip[data-flip="true"] { transform: translate(calc(-100% - 12px), -50%); }
+.tipName { font-weight: 600; overflow-wrap: anywhere; }
+.tipArtists { opacity: 0.72; overflow-wrap: anywhere; }
+.tipPair { margin-top: 4px; font-size: 12px; opacity: 0.72; }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.keyDot { width: 5px; height: 5px; border-radius: 50%; background: rgba(29, 29, 31, 0.4); flex: none; }
+.keyPair, .keyActive { width: 22px; height: 0; border-top: 2px solid var(--link); flex: none; }
+.keyActive { border-top: 3px solid var(--ink); }
+.hint { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.error { margin-top: 12px; font-size: 14px; color: var(--warn); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; gap: 32px; }
+}
