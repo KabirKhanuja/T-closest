@@ -12,7 +12,7 @@ import Results from "./Results";
 import SearchBox from "./SearchBox";
 import styles from "./home.module.css";
 
-const STARTERS = ["Kesariya", "Tum Hi Ho", "Channa Mereya", "Chaiyya Chaiyya"];
+const STARTERS = ["Kesariya", "Zehnaseeb", "Tum Hi Ho", "Channa Mereya", "Chaiyya Chaiyya"];
 
 /** Which features make the clearest picture, best first. Used to pick the three axes. */
 const AXIS_ORDER: FeatureKey[] = [
