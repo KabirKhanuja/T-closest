@@ -192,13 +192,22 @@
 .recNote { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 40em; }
 
 /* ---------- one coordinate at a time ---------- */
-.dimLab { margin-top: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 28px 32px 24px; --red: #c92a2a; }
+.dimLab { margin-top: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 28px 32px 24px; --hi: #0066cc; }
 .dimBar { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
 .dimButtons { display: flex; gap: 8px; }
 .dimButtons .btn { min-width: 76px; }
 .dimMain { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 44px; margin-top: 24px; align-items: start; }
 .dimStage { min-width: 0; }
-.dimCanvas { width: 100%; aspect-ratio: 5 / 4; display: block; }
+.dimCanvas { width: 100%; aspect-ratio: 5 / 4; display: block; touch-action: pan-y; }
+.dimCanvasTurn { cursor: grab; }
+.dimCanvasTurn:active { cursor: grabbing; }
+.dimSteps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.dimSteps button { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13px; padding: 7px 12px 7px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--muted); cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease; }
+.dimSteps button:hover { border-color: var(--ink); color: var(--ink); }
+.dimSteps span { font-family: var(--mono); font-size: 11px; width: 18px; height: 18px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--wash); color: var(--muted); }
+.dimSteps .dimStepDone { color: var(--ink); }
+.dimSteps button[aria-current="step"] { border-color: var(--hi); background: var(--hi); color: #ffffff; font-weight: 600; }
+.dimSteps button[aria-current="step"] span { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
 .dimCaption { margin-top: 8px; min-height: 6.6em; font-size: 16px; }
 .dimCaption strong { font-weight: 600; }
 
@@ -207,7 +216,7 @@
 .dimRec b { font-family: var(--mono); font-size: 16px; font-weight: 600; }
 .dimRec small { font-size: 12px; }
 .dimRec i { font-style: normal; font-family: var(--mono); font-size: 16px; color: var(--muted); padding-top: 8px; }
-.dimRec .dimRecOn { color: var(--red); border-color: var(--red); background: rgba(201, 42, 42, 0.05); }
+.dimRec .dimRecOn { color: var(--hi); border-color: var(--hi); background: rgba(0, 102, 204, 0.05); }
 
 .dimRows { list-style: none; display: grid; gap: 6px; }
 .dimRow { display: grid; grid-template-columns: 116px minmax(0, 1fr) 76px; gap: 12px; align-items: center; padding: 6px 10px 6px 0; border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 4px; transition: border-color 0.3s ease, background 0.3s ease; }
@@ -216,23 +225,23 @@
 .dimRowJob { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
 .dimRowCount { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
 .dimRow_wait { opacity: 0.5; }
-.dimRow_now { border-color: var(--red); border-left-color: var(--red); background: rgba(201, 42, 42, 0.03); }
-.dimRow_now .dimRowName, .dimRow_now .dimRowCount { color: var(--red); }
+.dimRow_now { border-color: var(--hi); border-left-color: var(--hi); background: rgba(0, 102, 204, 0.03); }
+.dimRow_now .dimRowName, .dimRow_now .dimRowCount { color: var(--hi); }
 .dimRow_done { border-left-color: var(--ink); }
 
 .dimTrack { position: relative; height: 40px; border-radius: 3px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
-.dimTrack b { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--ink); opacity: 0; transition: opacity 0.5s ease; }
+.dimTrack b { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--ink); opacity: 0; transition: opacity 0.5s ease; }
 .dimRow_now .dimTrack b, .dimRow_done .dimTrack b { opacity: 1; }
-.dimRowClosed .dimTrack .dimDotOut { opacity: 0.13; transition: opacity 1.6s ease 0.2s; }
-.dimRowLate.dimRowClosed .dimTrack .dimDotOut { transition-delay: 1.5s; }
-.dimTrack .dimDotBest { background: var(--red); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; z-index: 1; }
-.dimBand { position: absolute; top: 0; bottom: 0; left: 0; right: 0; border: 1px solid transparent; border-radius: 2px; opacity: 0; transition: left 2s ease 0.1s, right 2s ease 0.1s, opacity 0.4s ease, border-color 0.4s ease, background 0.4s ease; }
-.dimRowClosed .dimBand { left: 34%; right: 34%; opacity: 1; border-color: rgba(201, 42, 42, 0.7); background: rgba(201, 42, 42, 0.07); }
-.dimRowLate .dimBand { transition-delay: 1.4s, 1.4s, 0s, 0s, 0s; }
+.dimRowClosed .dimTrack .dimDotOut { opacity: 0.13; transition: opacity 0.8s ease 0.1s; }
+.dimRowLate.dimRowClosed .dimTrack .dimDotOut { transition-delay: 0.6s; }
+.dimTrack .dimDotBest { background: var(--hi); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; z-index: 1; }
+.dimBand { position: absolute; top: 0; bottom: 0; left: 0; right: 0; border: 1px solid transparent; border-radius: 2px; opacity: 0; transition: left 0.9s ease 0.05s, right 0.9s ease 0.05s, opacity 0.4s ease, border-color 0.4s ease, background 0.4s ease; }
+.dimRowClosed .dimBand { left: 30%; right: 30%; opacity: 1; border-color: rgba(0, 102, 204, 0.7); background: rgba(0, 102, 204, 0.07); }
+.dimRowLate .dimBand { transition-delay: 0.55s, 0.55s, 0s, 0s, 0s; }
 .dimCut { position: absolute; top: 3px; bottom: 3px; left: 50%; border-left: 1px dashed var(--ink); opacity: 0; transition: opacity 0.6s ease; }
 .dimRow_now .dimCut, .dimRow_done .dimCut { opacity: 1; }
-.dimWindow { position: absolute; top: 0; bottom: 0; width: 16%; left: 0; border: 1px solid var(--red); background: rgba(201, 42, 42, 0.16); border-radius: 2px; animation: dimSweep 3.4s linear both; }
-@keyframes dimSweep { from { left: 0; } to { left: 84%; } }
+.dimWindow { position: absolute; top: 0; bottom: 0; width: 20%; left: 0; border: 1px solid var(--hi); background: rgba(0, 102, 204, 0.16); border-radius: 2px; animation: dimSweep 3.6s linear infinite; }
+@keyframes dimSweep { from { left: 0; } to { left: 80%; } }
 .dimNote { margin-top: 20px; font-size: 13px; color: var(--muted); max-width: 60em; }
 
 /* ---------- narrower screens ---------- */

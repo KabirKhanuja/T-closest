@@ -99,7 +99,7 @@ export default function AlgorithmPage() {
                 smaller problem with one coordinate fewer, so the same recipe runs on them again.
               </p>
               <p>
-                Pick a number of coordinates and watch them get used up one at a time. The last one is a
+                Pick a number of coordinates and step through them one at a time. The last one is a
                 sort and a sweep, which is the strip scan from the board.
               </p>
             </div>

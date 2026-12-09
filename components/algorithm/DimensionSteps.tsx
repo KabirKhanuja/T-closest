@@ -15,21 +15,24 @@ import { useCanvas, type Draw } from "./useCanvas";
  * K = 2). Each coordinate also has its own line on the right, which is the
  * only way to show the 4th coordinate onward.
  *
+ * Nothing plays by itself: each step is drawn when it is chosen, and the box
+ * turns when it is dragged.
+ *
  * The picture follows one cut per coordinate. The algorithm does the same
  * inside every half.
  */
 const MAX_K = 9;
-const T = 0.16; // half thickness of every slab; coordinates run from -0.5 to 0.5
-const STEP_MS = 3400;
-const HOLD_MS = 900;
-const RED = "201, 42, 42";
+const T = 0.2; // half thickness of every slab; coordinates run from -0.5 to 0.5
+const STEP_MS = 1400; // how long one step takes to draw
+const SWEEP_MS = 3600; // one pass of the sliding window, which repeats
+const HI = "0, 102, 204"; // highlight colour
 
 /* ------------------------------ the points ------------------------------ */
 
 const POINTS: number[][] = (() => {
   const rand = seeded(2024);
   const out: number[][] = [];
-  for (let i = 0; i < 520; i++) {
+  for (let i = 0; i < 158; i++) {
     const p: number[] = [];
     for (let j = 0; j < MAX_K; j++) {
       // The first three coordinates are spread evenly. The rest bunch a
@@ -123,6 +126,8 @@ type V3 = [number, number, number];
 function Picture({ K, at, stepKey, running }: { K: number; at: Step; stepKey: string; running: boolean }) {
   // `start` is when the current step began, `lift` is 0 for a flat square and 1 for a box.
   const [frame, setFrame] = useState({ key: "", start: 0, now: 0, lift: 1 });
+  const [view, setView] = useState({ angle: -0.62, tilt: 0.42 });
+  const drag = useRef<{ x: number; y: number; angle: number; tilt: number } | null>(null);
   const key = stepKey;
   const step = at.coord;
   const mode = at.mode;
@@ -155,11 +160,13 @@ function Picture({ K, at, stepKey, running }: { K: number; at: Step; stepKey: st
   const finished = mode === "measure";
   const cutting = step < last;
   const closing = mode === "slab" || mode === "again";
-  const windowLo = -0.5 + p * (1 - T);
+  // The window keeps sliding for as long as the sweep step is shown.
+  const pass = fresh ? ((frame.now - frame.start) % SWEEP_MS) / SWEEP_MS : 0;
+  const windowLo = -0.5 + pass * (1 - T);
 
   const draw: Draw = (ctx, W, H) => {
-    const angle = (-0.62 + Math.sin(frame.now / 5200) * 0.3) * lift;
-    const tilt = 0.42 * lift;
+    const angle = view.angle * lift;
+    const tilt = view.tilt * lift;
     const scale = Math.min(W, H) * (0.8 - 0.3 * lift);
     const cx = W / 2, cy = H / 2 + 4;
     const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(tilt), st = Math.sin(tilt);
@@ -215,19 +222,19 @@ function Picture({ K, at, stepKey, running }: { K: number; at: Step; stepKey: st
     // points that are out
     for (let i = 0; i < N; i++) {
       const fail = FIRST_FAIL[i] < last ? FIRST_FAIL[i] : MAX_K;
-      if (fail < step) dot(i, 1.9, "#dcdce1");
+      if (fail < step) dot(i, 2.2, "#d5d5da");
     }
 
     // each half solved on its own: its closest pair
     if (mode === "halves") {
       const a = ease(clamp01(p * 2));
-      box([-0.5, -0.5, -0.5], [0, 0.5, 0.5], `rgba(0, 102, 204, ${0.05 * a})`, "rgba(0, 102, 204, 0)", 0);
-      box([0, -0.5, -0.5], [0.5, 0.5, 0.5], `rgba(29, 122, 70, ${0.05 * a})`, "rgba(29, 122, 70, 0)", 0);
+      box([-0.5, -0.5, -0.5], [0, 0.5, 0.5], `rgba(184, 135, 0, ${0.07 * a})`, "rgba(184, 135, 0, 0)", 0);
+      box([0, -0.5, -0.5], [0.5, 0.5, 0.5], `rgba(29, 122, 70, ${0.06 * a})`, "rgba(29, 122, 70, 0)", 0);
     }
 
     // the region still in play
     if (step > 0 || shrink > 0) {
-      box([-h[0], -h[1], -h[2]], [h[0], h[1], h[2]], `rgba(${RED}, 0.045)`, `rgba(${RED}, 0.7)`, 1.4);
+      box([-h[0], -h[1], -h[2]], [h[0], h[1], h[2]], `rgba(${HI}, 0.045)`, `rgba(${HI}, 0.7)`, 1.4);
     }
 
     // the cut being made now, if it is one of the drawn coordinates
@@ -246,7 +253,7 @@ function Picture({ K, at, stepKey, running }: { K: number; at: Step; stepKey: st
     if (sweeping && last < 3) {
       const lo: V3 = [-h[0], -h[1], -h[2]], hi: V3 = [h[0], h[1], h[2]];
       lo[last] = windowLo; hi[last] = windowLo + T;
-      box(lo, hi, `rgba(${RED}, 0.16)`, `rgba(${RED}, 0.9)`, 1.2);
+      box(lo, hi, `rgba(${HI}, 0.16)`, `rgba(${HI}, 0.9)`, 1.2);
     }
 
     // points still in play
@@ -256,19 +263,19 @@ function Picture({ K, at, stepKey, running }: { K: number; at: Step; stepKey: st
       if (fail < step) continue;
       if (fail === step && cutting && closing) { // leaving during this step
         ctx.globalAlpha = 1 - shrink * 0.86;
-        dot(i, 2.9 - shrink, "#1d1d1f");
+        dot(i, 3.4 - shrink, "#1d1d1f");
         ctx.globalAlpha = 1;
         continue;
       }
       const v = POINTS[i][last];
       if (sweeping && v >= windowLo && v <= windowLo + T) { inWindow.push(i); continue; }
-      dot(i, 2.9, "#1d1d1f");
+      dot(i, 3.4, "#1d1d1f");
     }
 
     // the closest pair of each half, labelled d1 and d2
     if (mode === "halves") {
       const grow = ease(clamp01(p * 2 - 0.6));
-      const colours = ["#0066cc", "#1d7a46"];
+      const colours = ["#b88700", "#1d7a46"];
       HALF_BEST[K].forEach(([a, b], side) => {
         const A = POINTS[a], B = POINTS[b];
         const [x0, y0] = project([A[0], A[1], A[2]]), [x1, y1] = project([B[0], B[1], B[2]]);
@@ -296,7 +303,7 @@ function Picture({ K, at, stepKey, running }: { K: number; at: Step; stepKey: st
 
     // pairs that share the window and turn out to be close
     if (sweeping) {
-      ctx.strokeStyle = `rgba(${RED}, 0.55)`;
+      ctx.strokeStyle = `rgba(${HI}, 0.55)`;
       ctx.lineWidth = 1;
       for (const a of inWindow) for (const b of inWindow) {
         if (POINTS[a][0] >= 0 || POINTS[b][0] < 0) continue;
@@ -304,20 +311,20 @@ function Picture({ K, at, stepKey, running }: { K: number; at: Step; stepKey: st
         const A = POINTS[a], B = POINTS[b];
         line([A[0], A[1], A[2]], [B[0], B[1], B[2]]);
       }
-      for (const i of inWindow) dot(i, 3.6, `rgb(${RED})`);
+      for (const i of inWindow) dot(i, 3.6, `rgb(${HI})`);
     }
 
     // the pair that is measured at the end
     if (finished) {
       const [a, b] = BEST[K];
       const A = POINTS[a], B = POINTS[b];
-      ctx.strokeStyle = `rgb(${RED})`;
+      ctx.strokeStyle = `rgb(${HI})`;
       ctx.lineWidth = 2.4;
       line([A[0], A[1], A[2]], [B[0], B[1], B[2]]);
       for (const i of [a, b]) {
-        dot(i, 5, `rgb(${RED})`);
+        dot(i, 5, `rgb(${HI})`);
         const [x, y] = project([POINTS[i][0], POINTS[i][1], POINTS[i][2]]);
-        ctx.strokeStyle = `rgba(${RED}, ${0.5 * appear})`;
+        ctx.strokeStyle = `rgba(${HI}, ${0.5 * appear})`;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.arc(x, y, 9 + 4 * appear, 0, Math.PI * 2);
@@ -347,9 +354,24 @@ function Picture({ K, at, stepKey, running }: { K: number; at: Step; stepKey: st
   return (
     <canvas
       ref={canvasRef}
-      className={styles.dimCanvas}
+      className={`${styles.dimCanvas} ${K > 2 ? styles.dimCanvasTurn : ""}`}
       role="img"
-      aria-label={`${N} points drawn in ${K === 2 ? "a square" : "a box"}. ${left} are still in play.`}
+      aria-label={`${N} points drawn in ${K === 2 ? "a square" : "a box that can be dragged to turn it"}. ${left} are still in play.`}
+      onPointerDown={(e) => {
+        if (K === 2) return;
+        drag.current = { x: e.clientX, y: e.clientY, angle: view.angle, tilt: view.tilt };
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (!d) return;
+        setView({
+          angle: d.angle + (e.clientX - d.x) * 0.008,
+          tilt: Math.max(-1.2, Math.min(1.2, d.tilt + (e.clientY - d.y) * 0.006)),
+        });
+      }}
+      onPointerUp={() => { drag.current = null; }}
+      onPointerCancel={() => { drag.current = null; }}
     />
   );
 }
@@ -363,7 +385,7 @@ function captionFor(K: number, at: Step): React.ReactNode {
     return (
       <>
         <strong>Measure.</strong> Only the few pairs that shared a window have their real distance worked out, using
-        all {K} coordinates. The red pair is the closest one across the cut.
+        all {K} coordinates. The blue pair is the closest one across the cut.
         {flat ? " This is exactly the strip from the board." : ""}
       </>
     );
@@ -399,7 +421,7 @@ function captionFor(K: number, at: Step): React.ReactNode {
       <>
         <strong>3. Make the {flat ? "strip" : "slab"}.</strong> A left point and a right point can only be closer than
         t if both are within t of the cut. So keep the points within t on each side and drop the rest. What is left is
-        the red {flat ? "strip" : "slab"}, 2t thick.
+        the blue {flat ? "strip" : "slab"}, 2t thick.
       </>
     );
   }
@@ -475,7 +497,6 @@ function Recurrence({ K, at }: { K: number; at: Step }) {
 export default function DimensionSteps() {
   const [K, setK] = useState(3);
   const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
@@ -485,33 +506,24 @@ export default function DimensionSteps() {
   const atEnd = at.mode === "measure";
   const firstStepOf = (j: number) => steps.findIndex((x) => x.coord === j);
 
-  // Move to the next coordinate while playing.
-  const advancing = playing && !atEnd && visible;
-  useEffect(() => {
-    if (!advancing) return;
-    const id = setTimeout(() => setStep((s) => s + 1), STEP_MS + HOLD_MS);
-    return () => clearTimeout(id);
-  }, [advancing, step]);
-
-  // Run only while on screen, and start playing the first time it is seen.
+  // Draw only while on screen.
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    let started = false;
-    const seen = new IntersectionObserver(
-      (entries) => {
-        const on = entries.some((e) => e.isIntersecting);
-        setVisible(on);
-        if (on && !started) { started = true; setPlaying(true); }
-      },
-      { threshold: 0.15 },
-    );
+    const seen = new IntersectionObserver((entries) => setVisible(entries.some((e) => e.isIntersecting)), { threshold: 0.05 });
     seen.observe(el);
     return () => seen.disconnect();
   }, []);
 
-  const go = (s: number) => { setStep(Math.max(0, Math.min(steps.length - 1, s))); setPlaying(false); };
-  const choose = (k: number) => { setK(k); setStep(0); setPlaying(true); };
+  const go = (s: number) => setStep(Math.max(0, Math.min(steps.length - 1, s)));
+  const choose = (k: number) => { setK(k); setStep(0); };
+  const stepLabel = (x: Step) =>
+    x.mode === "cut" ? "Cut on x"
+      : x.mode === "halves" ? "Solve the halves"
+        : x.mode === "slab" ? (K === 2 ? "Keep the strip" : "Keep the slab")
+          : x.mode === "again" ? `Same on ${coordName(x.coord)}`
+            : x.mode === "sweep" ? `Sweep on ${coordName(x.coord)}`
+              : "Measure";
   const [bestA, bestB] = BEST[K];
 
   return (
@@ -527,16 +539,19 @@ export default function DimensionSteps() {
         </div>
         <div className={styles.dimButtons}>
           <button type="button" className="btn btn-quiet" onClick={() => go(step - 1)} disabled={step === 0}>Back</button>
-          <button type="button" className="btn btn-quiet" onClick={() => go(step + 1)} disabled={atEnd}>Next</button>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => { if (atEnd) { setStep(0); setPlaying(true); } else setPlaying(!playing); }}
-          >
-            {atEnd ? "Replay" : playing ? "Pause" : "Play"}
-          </button>
+          <button type="button" className="btn btn-primary" onClick={() => go(step + 1)} disabled={atEnd}>Next</button>
         </div>
       </div>
+
+      <ol className={styles.dimSteps} aria-label="Steps">
+        {steps.map((x, i) => (
+          <li key={i}>
+            <button type="button" aria-current={i === step ? "step" : undefined} className={i < step ? styles.dimStepDone : ""} onClick={() => go(i)}>
+              <span>{i + 1}</span>{stepLabel(x)}
+            </button>
+          </li>
+        ))}
+      </ol>
 
       <div className={styles.dimMain}>
         <div className={styles.dimStage}>
@@ -585,7 +600,7 @@ export default function DimensionSteps() {
       </div>
 
       <p className={styles.dimNote}>
-        {N} made-up points. To keep the slab visible, t is drawn much larger than d₁ and d₂ really are here. The
+        {K > 2 ? "Drag the box to turn it. " : ""}{N} made-up points. To keep the slab visible, t is drawn much larger than d₁ and d₂ really are here. The
         picture follows one cut per coordinate. The algorithm does the same thing inside every half.
       </p>
     </div>
