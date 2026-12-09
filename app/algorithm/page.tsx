@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import Board from "@/components/algorithm/Board";
+import DimensionSteps from "@/components/algorithm/DimensionSteps";
 import HeapLab from "@/components/algorithm/HeapLab";
 import KdTreeLab from "@/components/algorithm/KdTreeLab";
-import SlabDiagram from "@/components/algorithm/SlabDiagram";
+import RecurrenceLab from "@/components/algorithm/RecurrenceLab";
 import StripProof from "@/components/algorithm/StripProof";
 import styles from "@/components/algorithm/algo.module.css";
 
@@ -26,6 +27,7 @@ export default function AlgorithmPage() {
               <ol className={styles.contents}>
                 <li><a href="#board">The algorithm in the plane</a><span className={styles.tagClass}>taught in class</span></li>
                 <li><a href="#strip">Why the strip is cheap</a><span className={styles.tagClass}>taught in class</span></li>
+                <li><a href="#recurrence">Where the recurrence comes from</a><span className={styles.tagClass}>taught in class</span></li>
                 <li><a href="#dimensions">From the plane to K dimensions</a><span className={styles.tagOurs}>our extension</span></li>
                 <li><a href="#heap">From one pair to T pairs</a><span className={styles.tagOurs}>our extension</span></li>
                 <li><a href="#kdtree">One song against the rest</a><span className={styles.tagOurs}>our extension</span></li>
@@ -64,71 +66,53 @@ export default function AlgorithmPage() {
         </div>
       </section>
 
-      {/* 3. K dimensions */}
+      {/* 3. The recurrence */}
+      <section id="recurrence" className={styles.sectionRule}>
+        <div className="wrap">
+          <div className={styles.sectionHead}>
+            <h2>Where the recurrence comes from</h2>
+            <div>
+              <p>
+                T(n) stands for the time the algorithm needs for n points. To find it, list what one call
+                does and what each step costs. Two of the steps are the algorithm itself on half the
+                points, so their cost is written T(n/2).
+              </p>
+              <p>
+                One step decides the answer: how the strip points get into height order before the
+                comparing starts. Switch between the two ways and watch the formula change.
+              </p>
+            </div>
+          </div>
+          <RecurrenceLab />
+        </div>
+      </section>
+
+      {/* 4. K dimensions */}
       <section id="dimensions" className={styles.sectionWash}>
         <div className="wrap">
-          <div className={styles.dimGrid}>
-            <div className={styles.dimText}>
-              <h2>From the plane to K dimensions</h2>
+          <div className={styles.sectionHead}>
+            <h2>From the plane to K dimensions</h2>
+            <div>
               <p>
-                Give every point K coordinates. Sort by the first coordinate and cut at the median, as
-                before. The cut is now a plane, and the strip becomes a slab of thickness 2t around it.
+                Give every point K coordinates. The recipe stays the same: cut, solve the two halves, keep
+                the points near the cut. The only new part is what happens to those points. They are a
+                smaller problem with one coordinate fewer, so the same recipe runs on them again.
               </p>
               <p>
-                The points in the slab all have nearly the same first coordinate. Finding the close pairs
-                among them is the same problem with one coordinate fewer. So the algorithm cuts the slab
-                again on the second coordinate, and so on. When one coordinate is left, it sorts the
-                points on it and sweeps a window, which is the strip scan from the board.
+                Pick a number of coordinates and watch them get used up one at a time. The last one is a
+                sort and a sweep, which is the strip scan from the board.
               </p>
             </div>
-            <SlabDiagram />
           </div>
 
-          <div className={styles.dimLower}>
-            <div className={styles.formula}>
-              <p>T(n, K) ≤ 2 T(n/2, K) + T(n, K − 1)</p>
-              <p>T(n, 1) = O(n log n)</p>
-              <p>T(n, K) = O(n log<sup>K</sup> n)</p>
-              <p className={styles.formulaNote}>
-                Two halves in K dimensions, plus one slab problem in K − 1 dimensions. Each extra
-                coordinate costs one more factor of log n.
-              </p>
-            </div>
-
-            <dl className={styles.code}>
-              <div>
-                <dt>solve(lo, hi)</dt>
-                <dd>
-                  The points are sorted by coordinate 0. Split them at the median and solve both halves.
-                  Then collect the points within the bound of the cutting plane, keeping the left ones in
-                  L and the right ones in R, and call cross(L, R, 1).
-                </dd>
-              </div>
-              <div>
-                <dt>cross(L, R, d)</dt>
-                <dd>
-                  Find pairs with one end in L and one in R. Split both sets at the median of coordinate
-                  d. Handle the two lower parts together and the two upper parts together. For pairs that
-                  straddle the new plane, keep only points within the bound of it and call cross again
-                  with d + 1. On the last coordinate, sort and sweep.
-                </dd>
-              </div>
-              <div>
-                <dt>No pair twice</dt>
-                <dd>
-                  L and R are never mixed. A pair is compared only when its two ends are on opposite
-                  sides of one particular cut, so the same pair cannot be reported twice. This matters
-                  as soon as T is larger than 1.
-                </dd>
-              </div>
-            </dl>
-          </div>
+          <DimensionSteps />
 
           <div className={styles.honest}>
             <p>
               <strong>What we claim and what we do not.</strong> This method is due to Bentley and Shamos
               (1976). They also showed that a carefully chosen cut brings the cost down to O(n log n) for
-              any fixed K. Our code uses the simple median cut, so its bound is O(n log<sup>K</sup> n).
+              any fixed K. Our code uses the simple median cut, so its recurrence is
+              T(n, K) ≤ 2T(n/2, K) + T(n, K − 1) and its bound is O(n log<sup>K</sup> n).
             </p>
             <p>
               In the plane that is O(n log² n), because our general code sorts inside the sweep. The

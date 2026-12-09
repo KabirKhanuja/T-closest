@@ -72,25 +72,8 @@
 .proofNav { display: flex; gap: 10px; margin-top: 24px; }
 
 /* ---------- 3. dimensions ---------- */
-.dimGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
-.dimText h2 { margin-bottom: 28px; }
-.dimText p { max-width: 30em; }
-.dimText p + p { margin-top: 14px; }
 
-.slabFigure { margin: 0; min-width: 0; }
-.slabCanvas { width: 100%; aspect-ratio: 5 / 4; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); cursor: grab; touch-action: pan-y; }
-.slabCanvas:active { cursor: grabbing; }
-.slabCaption { margin-top: 16px; font-size: 15px; }
-.slabControls { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
-.slabControls input { width: 100%; accent-color: var(--ink); }
 
-.dimLower { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; margin-top: 88px; align-items: start; }
-.formula { font-family: var(--mono); font-size: 16px; border-left: 2px solid var(--link); padding: 4px 0 4px 22px; display: grid; gap: 8px; }
-.formulaNote { font-family: var(--font); font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 26em; }
-.code { margin: 0; border-top: 1px solid var(--ink); }
-.code div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.code dt { font-family: var(--mono); font-size: 14px; padding-top: 2px; }
-.code dd { margin: 0; font-size: 15px; }
 
 .honest { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 72px; font-size: 15px; color: var(--muted); }
 .honest strong { color: var(--ink); font-weight: 600; }
@@ -164,6 +147,94 @@
 .limitsGrid p { max-width: 36em; }
 .limitsGrid p + p { margin-top: 14px; }
 
+/* ---------- where the recurrence comes from ---------- */
+.recLab { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 72px; align-items: start; }
+.recSteps { width: 100%; border-collapse: collapse; margin-top: 28px; }
+.recSteps caption { text-align: left; font-size: 13px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.recSteps th, .recSteps td { padding: 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.recSteps th { text-align: left; font-weight: 500; font-size: 16px; padding-right: 20px; }
+.recSteps th small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 3px; }
+.recSteps td { text-align: right; font-family: var(--mono); font-size: 16px; white-space: nowrap; }
+.recChanged th, .recChanged td { color: var(--orange); }
+.recChanged td { font-weight: 600; }
+.recFormula { margin-top: 28px; border-left: 2px solid var(--link); padding: 2px 0 2px 22px; }
+.recAdd { font-size: 13px; color: var(--muted); }
+.recLine { font-family: var(--mono); font-size: 19px; margin-top: 6px; animation: recIn 0.45s ease both; }
+.recResult { font-family: var(--mono); font-size: 30px; font-weight: 600; color: var(--link); margin-top: 4px; animation: recIn 0.45s 0.12s ease both; }
+.recWhy { font-size: 15px; color: var(--muted); margin-top: 10px; max-width: 28em; }
+@keyframes recIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.recTop { display: flex; gap: 24px; align-items: end; }
+.recSlider { flex: 1; min-width: 0; }
+.recSlider input { width: 100%; accent-color: var(--ink); }
+.recSlider strong { color: var(--ink); font-weight: 600; }
+.recLevels { margin-top: 26px; }
+.recHeadRow { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 20px; font-size: 13px; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+.recHeadRow span:last-child { text-align: right; }
+.recRow { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 20px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(-8px); transition: opacity 0.4s ease, transform 0.4s ease; }
+.recOn { opacity: 1; transform: none; }
+.recBoxes { display: flex; gap: 5px; min-width: 0; }
+.recBox { flex: 1 1 0; min-width: 0; text-align: center; font-family: var(--mono); font-size: 13px; padding: 9px 2px; background: var(--wash); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; white-space: nowrap; }
+.recMany { border-style: dashed; color: var(--muted); }
+.recGap { font-size: 13px; color: var(--muted); padding: 4px 0; }
+.recCost { text-align: right; font-family: var(--mono); font-size: 17px; }
+.recCost small { display: block; font-size: 11px; color: var(--muted); }
+.recTotal { border-bottom: 0; border-top: 1px solid var(--ink); margin-top: -1px; font-size: 14px; padding-top: 12px; }
+.recTotal .recCost { font-size: 22px; font-weight: 600; color: var(--link); }
+
+.recBars { margin: 34px 0 0; display: grid; gap: 12px; }
+.recBars dt { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.recBars dd { margin: 0; display: flex; align-items: center; gap: 10px; }
+.recBars i { display: block; height: 10px; background: var(--link); border-radius: 2px; flex: 0 0 auto; max-width: calc(100% - 130px); transition: width 0.5s ease; }
+.recBars .recBarBrute { background: #a1a1a6; }
+.recBars span { font-family: var(--mono); font-size: 14px; white-space: nowrap; }
+.recBarOn dt { color: var(--ink); font-weight: 600; }
+.recNote { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 40em; }
+
+/* ---------- one coordinate at a time ---------- */
+.dimLab { margin-top: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 28px 32px 24px; --red: #c92a2a; }
+.dimBar { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.dimButtons { display: flex; gap: 8px; }
+.dimButtons .btn { min-width: 76px; }
+.dimMain { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 44px; margin-top: 24px; align-items: start; }
+.dimStage { min-width: 0; }
+.dimCanvas { width: 100%; aspect-ratio: 5 / 4; display: block; }
+.dimCaption { margin-top: 8px; min-height: 6.6em; font-size: 16px; }
+.dimCaption strong { font-weight: 600; }
+
+.dimRec { display: flex; flex-wrap: nowrap; align-items: start; gap: 8px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line); min-height: 76px; }
+.dimRec span { display: grid; gap: 3px; padding: 7px 9px; white-space: nowrap; border-radius: 4px; border: 1px solid transparent; color: var(--muted); transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.dimRec b { font-family: var(--mono); font-size: 16px; font-weight: 600; }
+.dimRec small { font-size: 12px; }
+.dimRec i { font-style: normal; font-family: var(--mono); font-size: 16px; color: var(--muted); padding-top: 8px; }
+.dimRec .dimRecOn { color: var(--red); border-color: var(--red); background: rgba(201, 42, 42, 0.05); }
+
+.dimRows { list-style: none; display: grid; gap: 6px; }
+.dimRow { display: grid; grid-template-columns: 116px minmax(0, 1fr) 76px; gap: 12px; align-items: center; padding: 6px 10px 6px 0; border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 4px; transition: border-color 0.3s ease, background 0.3s ease; }
+.dimRowHead { display: grid; gap: 2px; text-align: left; background: none; border: 0; padding: 4px 0 4px 12px; cursor: pointer; color: inherit; font: inherit; }
+.dimRowName { font-family: var(--mono); font-size: 17px; font-weight: 600; }
+.dimRowJob { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+.dimRowCount { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
+.dimRow_wait { opacity: 0.5; }
+.dimRow_now { border-color: var(--red); border-left-color: var(--red); background: rgba(201, 42, 42, 0.03); }
+.dimRow_now .dimRowName, .dimRow_now .dimRowCount { color: var(--red); }
+.dimRow_done { border-left-color: var(--ink); }
+
+.dimTrack { position: relative; height: 40px; border-radius: 3px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+.dimTrack b { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--ink); opacity: 0; transition: opacity 0.5s ease; }
+.dimRow_now .dimTrack b, .dimRow_done .dimTrack b { opacity: 1; }
+.dimRowClosed .dimTrack .dimDotOut { opacity: 0.13; transition: opacity 1.6s ease 0.2s; }
+.dimRowLate.dimRowClosed .dimTrack .dimDotOut { transition-delay: 1.5s; }
+.dimTrack .dimDotBest { background: var(--red); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; z-index: 1; }
+.dimBand { position: absolute; top: 0; bottom: 0; left: 0; right: 0; border: 1px solid transparent; border-radius: 2px; opacity: 0; transition: left 2s ease 0.1s, right 2s ease 0.1s, opacity 0.4s ease, border-color 0.4s ease, background 0.4s ease; }
+.dimRowClosed .dimBand { left: 34%; right: 34%; opacity: 1; border-color: rgba(201, 42, 42, 0.7); background: rgba(201, 42, 42, 0.07); }
+.dimRowLate .dimBand { transition-delay: 1.4s, 1.4s, 0s, 0s, 0s; }
+.dimCut { position: absolute; top: 3px; bottom: 3px; left: 50%; border-left: 1px dashed var(--ink); opacity: 0; transition: opacity 0.6s ease; }
+.dimRow_now .dimCut, .dimRow_done .dimCut { opacity: 1; }
+.dimWindow { position: absolute; top: 0; bottom: 0; width: 16%; left: 0; border: 1px solid var(--red); background: rgba(201, 42, 42, 0.16); border-radius: 2px; animation: dimSweep 3.4s linear both; }
+@keyframes dimSweep { from { left: 0; } to { left: 84%; } }
+.dimNote { margin-top: 20px; font-size: 13px; color: var(--muted); max-width: 60em; }
+
 /* ---------- narrower screens ---------- */
 @media (max-width: 1040px) {
   .heapLab { grid-template-columns: 280px minmax(0, 1fr); }
@@ -174,13 +245,14 @@
   .intro { padding: 56px 0 48px; }
   .section, .sectionWash, .sectionRule { padding: 72px 0; }
   .boardSection { padding: 64px 0 56px; }
-  .introGrid, .sectionHead, .boardHead, .dimGrid, .dimLower, .honest, .kdHead, .kdLayout, .limitsGrid { grid-template-columns: 1fr; gap: 32px; }
+  .introGrid, .sectionHead, .boardHead, .honest, .kdHead, .kdLayout, .limitsGrid, .recLab, .dimMain { grid-template-columns: 1fr; gap: 32px; }
+  .recLab { gap: 48px; }
+  .dimLab { padding: 20px 16px; }
   .boardLayout { grid-template-columns: 1fr; gap: 24px; }
   .stepText { min-height: 4.4em; }
   .recurrence { margin-top: 0; }
   .proofLayout { grid-template-columns: 1fr; gap: 40px; }
   .proofSvg { max-width: 280px; margin: 0 auto; }
-  .dimLower { margin-top: 56px; }
   .heapLab { grid-template-columns: 1fr; gap: 36px; }
   .limits { padding: 72px 0 88px; }
   .sectionHead { margin-bottom: 40px; }
@@ -189,8 +261,12 @@
 
 @media (max-width: 520px) {
   .boardCanvas { aspect-ratio: 4 / 3; }
-  .code div { grid-template-columns: 1fr; gap: 4px; }
-  .slabControls { grid-template-columns: 1fr; gap: 16px; }
+  .recHeadRow, .recRow { grid-template-columns: minmax(0, 1fr) 92px; gap: 12px; }
+  .recBox { font-size: 11px; padding: 8px 0; }
+  .dimRow { grid-template-columns: 92px minmax(0, 1fr) 62px; gap: 8px; }
+  .dimButtons .btn { min-width: 0; }
+  .dimRec { flex-wrap: wrap; }
+  .seg button { padding: 8px 10px; }
   .contents li { grid-template-columns: 22px 1fr; }
   .contents span { grid-column: 2; }
   .proofCount > span:first-child { font-size: 56px; }
